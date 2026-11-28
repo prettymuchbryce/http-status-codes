@@ -73,12 +73,21 @@ const run = async () => {
       return acc;
     }, {});
 
+  const uniqueStatusCodes = Array.from(new Set(Codes.map(({ code }: JsonCode) => code)))
+    .sort((a, b) => a - b);
+
   const statusCodeFile = project.createSourceFile('src/status-codes.ts', {
     statements: [{
       kind: StructureKind.Enum,
       name: 'StatusCodes',
       isExported: true,
       members: statusCodeMembers,
+    },
+    {
+      kind: StructureKind.TypeAlias,
+      name: 'StatusCode',
+      isExported: true,
+      type: uniqueStatusCodes.join(' | '),
     }],
   },
   {
