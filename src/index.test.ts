@@ -1,7 +1,7 @@
 import * as HttpStatusV1 from '../test/v1';
 import * as HttpStatusV2 from './index';
 import {
-  getReasonPhrase, getStatusCode, ReasonPhrases, StatusCodes,
+  getReasonPhrase, getStatusCode, ReasonPhrases, StatusCode, StatusCodes,
 } from './index';
 import codes from '../codes.json';
 
@@ -85,5 +85,19 @@ describe('v2', () => {
 
   test('getStatusCode nonexistent code', () => {
     expect(() => { getStatusCode('blah blah'); }).toThrowError(/Reason phrase does not exist: blah blah/);
+  });
+
+  test('StatusCode union type accepts valid codes and StatusCodes enum members', () => {
+    const okLiteral: StatusCode = 200;
+    const okEnum: StatusCode = StatusCodes.OK;
+    // @ts-expect-error invalid numeric status code
+    const invalidNumber: StatusCode = 99999;
+    // @ts-expect-error invalid string status code
+    const invalidString: StatusCode = 'big no';
+
+    expect(okLiteral).toBe(200);
+    expect(okEnum).toBe(StatusCodes.OK);
+    expect(invalidNumber).toBe(99999);
+    expect(invalidString).toBe('big no');
   });
 });

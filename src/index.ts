@@ -13,6 +13,7 @@ export {
 
 export {
   StatusCodes,
+  StatusCode,
 } from './status-codes';
 
 export {
