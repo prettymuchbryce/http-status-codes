@@ -1,7 +1,7 @@
 import * as HttpStatusV1 from '../test/v1';
 import * as HttpStatusV2 from './index';
 import {
-  getReasonPhrase, getStatusCode, ReasonPhrases, StatusCodes,
+  getReasonPhrase, getStatusCode, ReasonPhrases, StatusCode, StatusCodes,
 } from './index';
 import codes from '../codes.json';
 
@@ -85,5 +85,20 @@ describe('v2', () => {
 
   test('getStatusCode nonexistent code', () => {
     expect(() => { getStatusCode('blah blah'); }).toThrowError(/Reason phrase does not exist: blah blah/);
+  });
+});
+
+describe('StatusCode type', () => {
+  test('accepts valid status codes and enum members', () => {
+    const ok: StatusCode = 200;
+    const fromEnum: StatusCode = StatusCodes.NOT_FOUND;
+    expect(ok).toBe(StatusCodes.OK);
+    expect(fromEnum).toBe(404);
+  });
+
+  test('rejects arbitrary numbers at compile time', () => {
+    // @ts-expect-error 99999 is not a valid status code
+    const invalid: StatusCode = 99999;
+    expect(invalid).toBe(99999);
   });
 });
