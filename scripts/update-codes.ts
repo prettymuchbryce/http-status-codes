@@ -73,12 +73,22 @@ const run = async () => {
       return acc;
     }, {});
 
+  const statusCodeUnion = statusCodeMembers
+    .map(({ value }) => value)
+    .join(' | ');
+
   const statusCodeFile = project.createSourceFile('src/status-codes.ts', {
     statements: [{
       kind: StructureKind.Enum,
       name: 'StatusCodes',
       isExported: true,
       members: statusCodeMembers,
+    },
+    {
+      kind: StructureKind.TypeAlias,
+      name: 'StatusCode',
+      isExported: true,
+      type: statusCodeUnion,
     }],
   },
   {
